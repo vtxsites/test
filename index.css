@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Paleta VizproTV — derivada do gradiente e do brilho do logo oficial */
+  --color-ink: #070e18;        /* fundo mais profundo da página */
+  --color-navy: #0b2238;       /* superfícies / seções */
+  --color-navy-light: #123a5e; /* azul de marca (bordas, hovers) */
+  --color-navy-soft: #163654;  /* cards sobre o ink */
+  --color-signal: #39c6ff;     /* ciano "farol" — destaque e CTAs */
+  --color-signal-soft: #a6e9ff;
+  --color-paper: #f4f7fb;      /* texto claro / fundos claros */
+  --color-mist: #90a4bb;       /* texto secundário sobre fundo escuro */
+  --color-mist-dark: #6a85a2;  /* texto terciário — contraste AA sobre --color-ink */
+
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Manrope", "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: var(--color-signal);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/*
+ * Border Beam — recriação própria, em CSS puro, do efeito de borda
+ * luminosa giratória (inspirado no Border Beam da Magic UI). Não depende
+ * de pacotes externos: só um conic-gradient girando por trás de um
+ * cartão com padding igual à espessura da borda.
+ */
+@property --beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.border-beam {
+  position: relative;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg,
+    var(--color-signal) 28deg,
+    transparent 95deg,
+    transparent 360deg
+  );
+  animation: beam-rotate 6s linear infinite;
+}
+
+.border-beam__inner {
+  height: 100%;
+  width: 100%;
+  background: var(--color-navy-soft);
+}
+
+@keyframes beam-rotate {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border-beam {
+    animation: none;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .container-vz {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-vz {
+      padding-inline: 2rem;
+    }
+  }
+}
